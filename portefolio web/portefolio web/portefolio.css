@@ -489,20 +489,8 @@ nav{
   /* last page of the book: plain paper, no image */
   .face.blank { border-radius: 8px 0 0 8px; }
 
-  .controls {
-    position: absolute;
-    top: 100%;
-    margin-top: 24px;
-    width: 100%;
-    text-align: center;
-  }
-  .controls button {
-    padding: 8px 20px;
-    margin: 0 6px;
-    border: 0;
-    border-radius: 6px;
-    cursor: pointer;
-  }
+ 
+  
 
   #dezano_linha{
     grid-column: 9 / 12;
