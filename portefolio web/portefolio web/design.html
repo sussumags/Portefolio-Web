@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Design</title>
+  <link rel="stylesheet" type="text/css" href="portefolio.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <script> src="script.js" </script>
+
+</head>
+
+<header id="header_other">
+  <nav id="nav_cor">
+    <a id="zoom" class="botoes_home" href="index.html">home</a>
+
+    <a id="zoom" class="botoes_home" href="">desenho</a>
+
+    <a id="zoom" class="botoes_home" href="design.html">design</a>
+
+    <a id="zoom" class="botoes_home" href="">paa</a>
+
+    <a id="zoom" class="botoes_home" href="">outros</a>
+  </nav>
+
+  <img id="titulo_header_other" src="imagens/design_header.svg" alt="">
+
+</header>
+
+
+
+<div class="grid" id="dezano">
+  <h6 id="dezano_titulo">10º ano - Módulo de Design de Comunicação</h6>
+
+  <img id="dezano_txt" src="imagens/dezano/dezano_txt.svg" alt="">
+
+
+
+  <img id="dezano_img_um" class="collage_um" src="imagens/dezano/dezano_img_um.jpg" alt="">
+
+  <img id="dezano_img_dois" class="collage_um" src="imagens/dezano/dezano_img_dois.jpg" alt="">
+
+
+  <img id="dezano_img_tres" class="collage_dois" src="imagens/dezano/dezano_img_tres.jpg" alt="">
+
+  <img id="dezano_img_quatro" class="collage_dois" src="imagens/dezano/dezano_img_quatro.svg" alt="">
+
+  <img id="dezano_img_cinco" class="collage_dois" src="imagens/dezano/dezano_img_cinco.svg" alt="">
+
+  
+  <img class="dezano_linha" id="dezano_linha" src="imagens/dezano/dezano_svg_linha.svg" alt="">
+
+
+
+  <div class="book" id="book">
+
+  
+    <div class="leaf">
+      <div class="face front"><img decoding="async" src="imagens/dezano/dezano_img_seis_b.jpg" alt="Cover"></div>
+      <div class="face back"><img decoding="async" src="imagens/dezano/dezano_img_sete_a.jpg" alt="Page 1"></div>
+    </div>
+
+    <!-- Leaf 2: front = page 2, back = plain paper -->
+    <div class="leaf">
+      <div class="face front"><img decoding="async" src="imagens/dezano/dezano_img_sete_b.jpg" alt="Page 2"></div>
+      <div class="face back"><img decoding="async" src="imagens/dezano/dezano_img_seis_a.jpg" alt="Page 2"></div>
+    </div>
+
+    <div class="controls">
+      <button id="prev">← Previous</button>
+      <button id="next">Next →</button>
+    </div>
+
+  
+  </div>
+
+
+  <script>
+  (() => {
+  const book   = document.querySelector('.book');
+  if (!book) return;
+  const leaves = [...book.querySelectorAll('.leaf')];
+  const n = leaves.length;
+
+  const START = 0.3;   // pages start turning when the book's top reaches 85% of the screen height
+  const END   = 0.55;   // all pages are turned when the book's center reaches 35% of the screen height
+  const SPEED = 0.6;      // 1 = normal, 2 = twice as fast, 3 = three times as fast...
+
+  let ticking = false;
+
+  function update() {
+    const vh  = window.innerHeight;
+    const r   = book.getBoundingClientRect();
+    const startTop = vh * START;                    // book top position where p = 0
+    const endTop   = vh * END - r.height / 2;       // book top position where p = 1
+    const raw = (startTop - r.top) / (startTop - endTop);
+    const p = Math.min(Math.max(raw * SPEED, 0), 1);   // SPEED shortens the scroll needed
+
+    leaves.forEach((leaf, i) => {
+      const t = Math.min(Math.max(p * n - i, 0), 1);   // each sheet gets its own slice
+      leaf.style.transform = `rotateY(${-180 * t}deg)`;
+      leaf.style.zIndex = t > 0.5 ? i : n - i;         // stacking flips at the halfway point
+    });
+
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) { requestAnimationFrame(update); ticking = true; }
+  }, { passive: true, capture: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+</div>
+
+<script>
+  (() => {
+  const linha = document.getElementById('dezano_linha');
+  if (!linha) return;
+
+  const SPEED = 1;     /* higher = grows faster */
+  const TRIGGER = 0.9;   /* 0 = top of screen, 1 = bottom */
+
+  function atualizarLinha() {
+    const top = linha.getBoundingClientRect().top;
+    const h = linha.offsetHeight;
+    const grown = (window.innerHeight * TRIGGER - top) * SPEED;
+    const progress = Math.min(Math.max(grown / h, 0), 1);
+    linha.style.transform = `scaleY(${progress})`;
+  }
+
+  window.addEventListener('scroll', atualizarLinha, { passive: true, capture: true });
+  window.addEventListener('resize', atualizarLinha);
+  atualizarLinha();
+})();
+</script>
+
+</div>
+
+
+
+<div class="grid" id="decprimeiroano"> 
+
+  <h1 id="decprimeiroano_titulo">11º ano - Design de Comunicação</h1>
+
+  <img id="decprimeiroano_txt" src="imagens/decprimeiroano/decprimeiroano_txt.svg" alt="">
+
+
+
+
+
+  <h6 id="designgrafico_titulo">Design gráfico</h6>
+
+  <hr id="designgrafico_linha">
+
+
+  <img id="designgrafico_img_um" class="collage_tres" src="imagens/decprimeiroano/designgrafico_img_um.jpg" alt="">
+
+  <img id="designgrafico_img_dois" class="collage_tres" src="imagens/decprimeiroano/designgrafico_img_dois.jpg" alt="">
+
+
+  <img id="designgrafico_img_tres" class="collage_tres" src="imagens/decprimeiroano/designgrafico_img_tres.jpg" alt="">
+
+  <img id="designgrafico_img_quatro" class="collage_tres" src="imagens/decprimeiroano/designgrafico_img_quatro.jpg" alt="">
+
+  <img id="designgrafico_img_cinco" class="collage_tres" src="imagens/decprimeiroano/designgrafico_img_cinco.jpg" alt="">
+</div>
+
+<div class="grid" id="webdesign">
+
+  <h6 id="webdesign_titulo">Web design</h6>
+
+  <hr id="webdesign_linha">
+
+  <div id="website_frame" class="frame">
+    <iframe src="https://cdc.easr.pt/alunos/al12174/11_proposta_2/" title="website" loading="lazy"></iframe>
+  </div>
+
+  <script>
+(() => {
+  const frame  = document.querySelector('#website_frame');
+  const iframe = frame && frame.querySelector('iframe');
+  if (!iframe) return;
+
+  const DESIGN_WIDTH = 1220;   /* largura com que o site é mostrado dentro do frame */
+
+  function fit() {
+    const scale = frame.clientWidth / DESIGN_WIDTH;
+    iframe.style.width  = DESIGN_WIDTH + 'px';
+    iframe.style.height = (frame.clientHeight / scale) + 'px';   /* preenche a altura toda */
+    iframe.style.transform = `scale(${scale})`;
+  }
+
+  new ResizeObserver(fit).observe(frame);   /* refaz a conta se o frame mudar de tamanho */
+  fit();
+})();
+</script>
+
+</div>
+
+
+
+
+  
+
+
